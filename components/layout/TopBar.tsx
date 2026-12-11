@@ -10,6 +10,7 @@ import { OWNER_AVATARS } from "@/lib/avatars";
 import { useTheme } from "@/components/ThemeContext";
 import { useSidebar } from "@/components/SidebarContext";
 import { useRouter } from "next/navigation";
+import { logout } from "@/lib/auth";
 
 export default function TopBar({ title }: { title?: string }) {
   const [search,      setSearch]      = useState("");
@@ -31,11 +32,7 @@ export default function TopBar({ title }: { title?: string }) {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const handleLogout = () => {
-    document.cookie = "crm_auth=; path=/; max-age=0";
-    localStorage.removeItem("crm_auth");
-    router.push("/login");
-  };
+  const handleLogout = logout;
 
   const today = new Date().toLocaleDateString("en-IN", {
     weekday: "long",

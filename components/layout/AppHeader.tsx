@@ -14,6 +14,7 @@ import { OWNER_AVATARS } from "@/lib/avatars";
 import Logo from "@/components/layout/Logo";
 import { searchCrm, type SearchHit } from "@/lib/crmSearch";
 import { useTheme } from "@/components/ThemeContext";
+import { logout } from "@/lib/auth";
 
 const EXPANDED_W = "260px";
 const COLLAPSED_W = "68px";
@@ -82,7 +83,7 @@ function UserMenu({
         </MenuItem>
 
         <MenuItem
-          onClick={() => router.push("/login")}
+          onClick={logout}
           sx={{
             gap: 2, px: "14px", py: "10px", fontSize: "0.875rem", fontWeight: 500,
             color: isDark ? "#F87171" : "#EF4444", borderRadius: "10px",
